@@ -834,9 +834,7 @@ function renderMenuItems(items) {
     .map((item, index) => {
       const safeName = escapeHTML(item.name || "Unnamed Item");
       const safeTag = escapeHTML(item.tag || "Delicious Selection");
-      const safeDesc = escapeHTML(
-        item.desc || "Prepared fresh using handpicked local ingredients.",
-      );
+      const safeDesc = escapeHTML(item.desc || "Prepared fresh.");
       const safeCategory = escapeHTML(item.category || "other").toLowerCase();
       const searchText = escapeHTML(
         `${item.name} ${item.tag} ${item.category} ${item.desc}`.toLowerCase(),
