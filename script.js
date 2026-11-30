@@ -136,10 +136,10 @@ function initNavbar() {
       }
 
       const isMenuLink =
-        href === "menu.html" ||
-        href === "/menu.html" ||
-        href.endsWith("menu.html");
-      const onMenuPage = window.location.pathname.includes("menu.html");
+        href === "/menu/" || href === "/menu" || href.endsWith("/menu/");
+      const onMenuPage =
+        window.location.pathname === "/menu/" ||
+        window.location.pathname === "/menu";
 
       let isActive = false;
       if (isMenuLink) {
@@ -229,8 +229,7 @@ function initSmoothScroll() {
     const sectionId = href.replace("/", "");
     const isOnHomePage =
       window.location.pathname === "/" ||
-      window.location.pathname === "/index.html" ||
-      window.location.pathname.endsWith("/");
+      window.location.pathname === "/index.html";
 
     if (isOnHomePage) {
       e.preventDefault();
