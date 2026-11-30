@@ -808,18 +808,6 @@ a:focus-visible {
   will-change: transform;
 }
 
-/* Dark overlay for text contrast */
-.hero-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  /* Adjust 0.45 (top) and 0.75 (bottom) to fine-tune darkness */
-  background: linear-gradient(to bottom,
-      rgba(0, 0, 0, 0.45),
-      rgba(0, 0, 0, 0.75));
-  pointer-events: none;
-}
-
 @keyframes heroBgZoom {
   0% {
     transform: scale(1);
@@ -854,22 +842,25 @@ a:focus-visible {
   object-position: center;
   /* Sits above placeholder so placeholder shows only while img loads */
   z-index: 1;
+  /* Directly dims the image (lower value = darker, e.g., 0.5) */
+  /* filter: brightness(100%); */
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
-  /* Multi-layer overlay — dark enough to make all text clearly readable */
+  pointer-events: none;
+  /* Multi-layer overlay — solid color MUST be last in CSS background shorthand */
   background:
-    /* Base dark tint across the whole image */
-    rgba(13, 11, 8, .62),
-    /* Heavier vignette from edges inward */
-    radial-gradient(ellipse at 50% 50%, rgba(13, 11, 8, .15) 0%, rgba(13, 11, 8, .75) 100%),
+    /* Top fade behind navbar */
+    linear-gradient(to bottom, rgba(13, 11, 8, .7) 0%, transparent 30%),
     /* Strong gradient from bottom so lower text stays readable */
     linear-gradient(to top, rgba(13, 11, 8, .95) 0%, rgba(13, 11, 8, .3) 45%, transparent 70%),
-    /* Top fade behind navbar */
-    linear-gradient(to bottom, rgba(13, 11, 8, .7) 0%, transparent 30%);
+    /* Heavier vignette from edges inward */
+    radial-gradient(ellipse at 50% 50%, rgba(13, 11, 8, .15) 0%, rgba(13, 11, 8, .75) 100%),
+    /* Base dark tint across the whole image */
+    rgba(13, 11, 8, .62);
 }
 
 .hero-content {

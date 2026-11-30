@@ -832,12 +832,16 @@ function renderMenuItems(items) {
 
   menuGrid.innerHTML = items
     .map((item, index) => {
-      const safeName = escapeHTML(item.name || "Unnamed Item");
-      const safeTag = escapeHTML(item.tag || "Delicious Selection");
-      const safeDesc = escapeHTML(item.desc || "Prepared fresh.");
-      const safeCategory = escapeHTML(item.category || "other").toLowerCase();
+      const rawDesc =
+        item.Description || item.description || item.desc || "Prepared fresh.";
+      const safeName = escapeHTML(item.name || item.Name || "Unnamed Item");
+      const safeTag = escapeHTML(item.tag || item.Tag || "Delicious Selection");
+      const safeDesc = escapeHTML(rawDesc);
+      const safeCategory = escapeHTML(
+        item.category || item.Category || "other",
+      ).toLowerCase();
       const searchText = escapeHTML(
-        `${item.name} ${item.tag} ${item.category} ${item.desc}`.toLowerCase(),
+        `${item.name || item.Name} ${item.tag || item.Tag} ${safeCategory} ${rawDesc}`.toLowerCase(),
       );
 
       return `
